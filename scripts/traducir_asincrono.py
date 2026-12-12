@@ -113,7 +113,7 @@ async def traducir_un_idioma(numero_id, code_lang, info, translations_es, modelo
 
     REGLAS ESTRICTAS DE TRADUCCIÓN:
     1. NO modifiques las claves del diccionario (ej: 'condor_title', 'main_sub'), traduce únicamente los VALORES.
-    2. Mantén intactos todos los emojis presentes (❤️, 🧠, ✝️, ┻).
+    2. Mantén intactos todos los emojis presentes, siempre despues de la palabra que los encontraste (❤️, 🧠, ✝️, ┻).
     3. Mantén intactos los comandos y estructuras de LaTeX (como $\\vert ... \\rangle$, \\textbf{{...}}, \\textit{{...}}), traduciendo de forma natural solo el texto plano interno que contienen.
     4. Devuelve la respuesta exclusivamente en formato JSON válido (un objeto JSON con las mismas claves traducidas).
 
