@@ -8,8 +8,8 @@
 \usepackage[
 paperwidth=28cm,
 paperheight=15.75cm,
-top=0.32cm,
-bottom=0.32cm,
+top=0.45cm,
+bottom=0.45cm,
 left=0.65cm,
 right=0.65cm
 ]{geometry}
@@ -26,6 +26,7 @@ right=0.65cm
 \usepackage{mathpazo}
 \usepackage{microtype}
 \usepackage{enumitem}
+\usepackage{comment}
 
 % =========================================================
 %            ENTORNO PERSONALIZADO PARA EXTRACCIÓN A JS
@@ -36,7 +37,7 @@ right=0.65cm
 %                    CONFIGURACIÓN GENERAL
 % =========================================================
 \pagestyle{empty}
-\setstretch{0.94}
+\setstretch{0.97}
 \hypersetup{colorlinks=false}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -64,7 +65,6 @@ right=0.65cm
 \newsavebox{\boxCruzInvertida}
 \newsavebox{\boxCorazonRojo}
 \newsavebox{\boxCerebro}
-\newsavebox{\boxCuantica}
 
 \sbox{\boxCruz}{%
 	\tikz[baseline=-0.35ex,scale=0.50]{
@@ -106,20 +106,10 @@ right=0.65cm
 		(-0.25,-0.15) .. controls (0.0,0.05) and (0.15,-0.25) .. (0.3,-0.05);
 	}%
 }
-\sbox{\boxCuantica}{%
-	\tikz[baseline=-0.3ex,scale=0.40]{
-		\draw[golddark, line width=0.7pt, rotate=30] (0,0) ellipse (0.6cm and 0.25cm);
-		\draw[golddark, line width=0.7pt, rotate=-30] (0,0) ellipse (0.6cm and 0.25cm);
-		\draw[golddark, line width=0.7pt] (0,0) circle (0.35cm);
-		\fill[gold!90] (0,0) circle (0.15cm);
-		\fill[cream] (0,0) circle (0.06cm);
-	}%
-}
 
 \newcommand{\cruz}{\usebox{\boxCruz}}
 \newcommand{\cruzinvertida}{\usebox{\boxCruzInvertida}}
 \newcommand{\corazonrojo}{\usebox{\boxCorazonRojo}}
-\newcommand{\cuantica}{\usebox{\boxCuantica}}
 \newcommand{\cerebro}{\usebox{\boxCerebro}}
 
 % =========================================================
@@ -160,37 +150,37 @@ right=0.65cm
 	sideStyle/.style={
 		enhanced, colback=cream!98, colframe=gold!60!black,
 		boxrule=0.65pt, arc=3pt, valign=center,
-		left=3pt, right=3pt, top=2.5pt, bottom=2.5pt,
+		left=3pt, right=3pt, top=3pt, bottom=3pt,
 		borderline={0.2pt}{0.9pt}{gold!30}
 	},
 	titleBoxStyle/.style={
 		enhanced, colback=gold!5!cream, colframe=gold!85!black,
-		boxrule=0.85pt, arc=4pt, top=3pt, bottom=3pt, left=4pt, right=4pt,
+		boxrule=0.85pt, arc=4pt, top=3.5pt, bottom=3.5pt, left=5pt, right=5pt,
 		halign=center, borderline={0.3pt}{1.1pt}{gold!40}
 	},
 	contentStyle/.style={
 		enhanced, colback=cream!99, colframe=gold!50!black,
-		boxrule=0.65pt, arc=3.5pt, top=3pt, bottom=3pt, left=4pt, right=4pt,
+		boxrule=0.65pt, arc=3.5pt, top=3.5pt, bottom=3.5pt, left=4.5pt, right=4.5pt,
 		borderline={0.2pt}{0.9pt}{gold!22}
 	},
 	centralStyle/.style={
 		enhanced, colback=cream!98, colframe=gold!60!black,
-		boxrule=0.65pt, arc=3.5pt, top=3pt, bottom=3pt, left=4pt, right=4pt,
+		boxrule=0.65pt, arc=3.5pt, top=3.5pt, bottom=3.5pt, left=4.5pt, right=4.5pt,
 		borderline={0.25pt}{0.9pt}{gold!28}
 	},
 	introStyle/.style={
 		enhanced, colback=cream!96, colframe=gold!55!black,
-		boxrule=0.65pt, arc=3.5pt, top=2.5pt, bottom=2.5pt, left=4.5pt, right=4.5pt,
+		boxrule=0.65pt, arc=3.5pt, top=3pt, bottom=3pt, left=5pt, right=5pt,
 		borderline={0.25pt}{0.9pt}{gold!25}
 	},
 	saganStyle/.style={
 		enhanced, colback=gold!6!cream, colframe=gold!70!black,
-		boxrule=0.7pt, arc=3pt, top=2.5pt, bottom=2.5pt, left=4.5pt, right=4.5pt,
+		boxrule=0.7pt, arc=3pt, top=3pt, bottom=3pt, left=5pt, right=5pt,
 		borderline={0.25pt}{1.0pt}{gold!35}
 	},
 	finalQuoteStyle/.style={
 		enhanced, colback=gold!7!cream, colframe=gold!80!black,
-		boxrule=0.75pt, arc=3pt, top=2.2pt, bottom=2.2pt, left=4pt, right=4pt,
+		boxrule=0.75pt, arc=3pt, top=2.5pt, bottom=2.5pt, left=5pt, right=5pt,
 		halign=center, borderline={0.25pt}{0.9pt}{gold!40}
 	}
 }
@@ -215,17 +205,14 @@ right=0.65cm
 	\begin{minipage}[c]{0.55\textwidth}
 		\begin{tcolorbox}[titleBoxStyle, width=\textwidth]
 			\centering
-			{\Large\color{deepblue}\bfseries\begin{extraer}{main_title} El vuelo del Cóndor y del Águila \end{extraer}}\\[0.03cm]
-			\tikz[baseline=-0.5ex]{\draw[golddark, line width=0.7pt] (-2.2,0) -- (2.2,0); \fill[golddark] (0,0) circle (1.5pt);}\\[0.03cm]
-			{\fontsize{8.2pt}{9.6pt}\selectfont\bfseries\color{golddark}\begin{extraer}{main_sub}  Del tiempo al no-tiempo: La cruz cristiana es una llave para despertar \end{extraer}}
+			{\Large\color{deepblue}\bfseries\begin{extraer}{main_title}El vuelo del Cóndor y del Águila\end{extraer}}\\[0.04cm]
+			\tikz[baseline=-0.5ex]{\draw[golddark, line width=0.7pt] (-2.2,0) -- (2.2,0); \fill[golddark] (0,0) circle (1.5pt);}\\[0.04cm]
+			{\fontsize{8.2pt}{9.8pt}\selectfont\bfseries\color{golddark}\begin{extraer}{main_sub}La cruz cristiana es una invitación a liberarse del Demiurgo y despertar\end{extraer}}
 			
 			\vspace{0.14cm}
 			
-			{\fontsize{7.1pt}{8.3pt}\selectfont\color{textgray}
-			\begin{extraer}{header_desc}
-La ciencia y la espiritualidad convergen cuando comprendemos que la conciencia no nace del cerebro, sino que es una propiedad fundamental del universo; la Conciencia Primigenia reintroduce la gnosis revelando que poseemos una conciencia universal dual, trazable en un mapa cósmico compuesto por dos planos: el real, vinculado al hemisferio derecho, y el ilusorio, asociado al izquierdo.
-
-			\end{extraer}
+			{\fontsize{7.2pt}{8.6pt}\selectfont\color{textgray}
+			\begin{extraer}{header_desc}La ciencia y la espiritualidad convergen cuando comprendemos que la conciencia no nace del cerebro, sino que es una propiedad fundamental del universo; la Conciencia Primigenia reintroduce la gnosis revelando que poseemos una conciencia universal dual, trazable en un mapa cósmico compuesto por dos planos: el real, vinculado al hemisferio derecho, y el ilusorio, asociado al izquierdo.\end{extraer}
 			}
 		\end{tcolorbox}
 	\end{minipage}%
@@ -239,29 +226,26 @@ La ciencia y la espiritualidad convergen cuando comprendemos que la conciencia n
 		\end{tcolorbox}
 	\end{minipage}
 	
-	\vspace{0.06cm}
+	\vspace{0.08cm}
 	
 	% =========================================================
 	% 2. BLOQUE INTRO: CONCIENCIA Y GRAVEDAD CUÁNTICA
 	% =========================================================
 	\noindent
 	\begin{tcolorbox}[introStyle, width=\textwidth]
-		\fontsize{7.2pt}{8.4pt}\selectfont\color{textgray}%
+		\fontsize{7.3pt}{8.7pt}\selectfont\color{textgray}%
 		\centering\bfseries\color{deepblue}%
-		\begin{extraer}{left_title}El Retorno de Sophia  \end{extraer}\par
-		{\fontsize{8.2pt}{9.6pt}\selectfont\bfseries\color{golddark}\begin{extraer}{left_subtitle}El UNO despierta \corazonrojo en la realidad \cruz, el EGO duerme \cerebro en la ilusión  \cruzinvertida \end{extraer}}
+		\begin{extraer}{left_title}El Retorno de Sophia\end{extraer}\par
+		{\fontsize{8.2pt}{9.8pt}\selectfont\bfseries\color{golddark}\begin{extraer}{left_subtitle}El UNO despierta \corazonrojo en la realidad \cruz, el EGO duerme \cerebro en la ilusión \cruzinvertida\end{extraer}}
 		\par
 		\vspace{0.14cm}
 		\justifying
-		\begin{extraer}{left_body}
-Los evangelios gnósticos albergan la clave de uno de los mayores enigmas de la física moderna: la gravedad cuántica. El ego posee masa y crea la ilusión material y temporal de la \textit{psyché}; por ello, la Prisión de Yaldabaoth representa la gravedad del \enquote{falso yo}. Como contraparte, el Reino de Luz representa la ingravidez del UNO, y el nuevo cielo y la nueva tierra descritos en las Escrituras no son otra cosa que la realidad divina y atemporal del \textit{pneuma}.
+		\begin{extraer}{left_body}Los evangelios gnósticos albergan una clave simbólica frente a uno de los mayores enigmas de la física moderna: la gravedad cuántica. En este mapa, el ego posee masa y sostiene la ilusión material y temporal de la \textit{psyché}; por ello, la Prisión de Yaldabaoth representa la gravedad del \enquote{falso yo}. Como contraparte, el Reino de Luz simboliza la ingravidez del UNO, y el nuevo cielo y la nueva tierra descritos en las Escrituras remiten a la realidad divina y atemporal del \textit{pneuma}.
 
-
-Por ello el \enquote{arrebatamiento de la Iglesia} es en esencia un  \enquote{despertar del tiempo al no-tiempo}, un tránsito del plano ilusorio al plano real; allí cobra sentido el significado oculto detrás de la cruz cristiana —resumido en la sentencia \enquote{el Padre y yo uno somos}—, un llamado a Sophia para liberarse del Demiurgo y retornar a la Luz donde habita el Padre Invisible: \enquote{\textit{Sácame de esta materia oscura, para que no me hunda en ella; rescátame de las emanaciones de aquel que me oprime y haz que vuelva a la altura de la Luz.}} — \textit{Pistis Sophia}.
-		\end{extraer}
+Por ello, el \enquote{arrebatamiento de la Iglesia} puede leerse como un \enquote{despertar interior que libera la conciencia de su atadura material}; allí cobra sentido el significado oculto detrás de la cruz cristiana —resumido en la sentencia \enquote{el Padre y yo uno somos}—, una llave para que Sophia despierte del Demiurgo y retorne a la Luz donde habita el Padre Invisible: \enquote{\textit{Sácame de esta materia oscura, para que no me hunda en ella; rescátame de las emanaciones de aquel que me oprime y haz que vuelva a la altura de la Luz.}} — \textit{Pistis Sophia}.\end{extraer}
 	\end{tcolorbox}
 	
-	\vspace{0.06cm}
+	\vspace{0.08cm}
 	
 	% =========================================================
 	% 3. TRES COLUMNAS: UNIVERSO DE LUZ | IMAGEN | UNIVERSO MATERIAL
@@ -270,101 +254,77 @@ Por ello el \enquote{arrebatamiento de la Iglesia} es en esencia un  \enquote{de
 	\begin{minipage}[t]{0.25\textwidth}
 		\begin{tcolorbox}[contentStyle, width=\textwidth, equal height group=trescolumnas]
 			\centering
-			{\large\color{deepblue}\bfseries\begin{extraer}{universe_light_title}Hemisferio Derecho \corazonrojo \end{extraer}}\\[0.04cm]
+			{\large\color{deepblue}\bfseries\begin{extraer}{universe_light_title}Reino de Luz \corazonrojo\end{extraer}}\\[0.04cm]
 			{\footnotesize\color{golddark}\bfseries\begin{extraer}{universe_light_sub}plano real \cruz\end{extraer}}\\[0.08cm]
-			\RaggedRight\fontsize{7.3pt}{8.5pt}\selectfont\color{textgray}
-			\begin{extraer}{universe_light_text}
-Comprender que la muerte no es un final absoluto, sino una transformación hacia cuerpos imperecederos, nos libera de la ignorancia. En el hemisferio derecho —nuestro \textit{pneuma}— vibra la alta frecuencia $\vert 999\rangle$, donde se abre el Reino de Luz de una conciencia despierta: la plenitud de la unión y la libertad (La Patria Grande).
-			\end{extraer}
-			
-	\includegraphics[width=\textwidth,height=2.25cm,keepaspectratio]{../images/sophia999.png}\\[0.05cm]
+			\RaggedRight\fontsize{7.3pt}{8.7pt}\selectfont\color{textgray}
+			\begin{extraer}{universe_light_text}Comprender que la muerte no es un final absoluto, sino una transformación hacia cuerpos imperecederos, nos libera de la ignorancia. En el hemisferio derecho —nuestro \textit{pneuma}— vibra la alta frecuencia simbólica $\vert 999\rangle$, donde se abre el Reino de Luz de una conciencia despierta: la plenitud de la unión y la libertad (La Patria Grande).\end{extraer}\\[0.08cm]
+			\centering
+			\includegraphics[width=\textwidth,height=2.25cm,keepaspectratio]{../images/sophia999.png}
 		\end{tcolorbox}
-	
-	
 	\end{minipage}%
 	\hfill
 	\begin{minipage}[t]{0.485\textwidth}
 		\begin{tcolorbox}[centralStyle, width=\textwidth, equal height group=trescolumnas]
 			\centering
-			{\fontsize{10.5pt}{12pt}\selectfont\color{deepblue}\bfseries\begin{extraer}{mapa_cosmico}Mapa cósmico de la conciencia humana \end{extraer}}\\[0.06cm]
-			\includegraphics[width=\textwidth,height=3.25cm,keepaspectratio]{../images/sophiavsdemiurgo.png}\\[0.05cm]
-			\justifying{\fontsize{7.2pt}{8.3pt}\selectfont\color{golddark}\bfseries
-				\begin{extraer}{center_text}
-Duermes en una prisión de puertas abiertas: la mente de Yaldabaoth te encierra en la ilusión; el corazón de Sophia te abre a la realidad. Al girar tu mapa cósmico de izquierda a derecha con la llave cruz, el Águila del Norte y el Cóndor del Sur volarán juntos en un mismo cielo, despertando a la Madre Tierra y sanando a la humanidad		\end{extraer}}
+			{\fontsize{10.5pt}{12pt}\selectfont\color{deepblue}\bfseries\begin{extraer}{mapa_cosmico}Mapa cósmico de la conciencia humana\end{extraer}}\\[0.06cm]
+			\includegraphics[width=\textwidth,height=3.20cm,keepaspectratio]{../images/sophiavsdemiurgo.png}\\[0.06cm]
+			\justifying{\fontsize{7.3pt}{8.6pt}\selectfont\color{golddark}\bfseries
+				\begin{extraer}{center_text}Duermes en una prisión de puertas abiertas: la mente de Yaldabaoth te encierra en la ilusión; el corazón de Sophia te abre a la realidad. Al girar tu mapa cósmico de izquierda a derecha con la llave de la cruz, el Águila del Norte y el Cóndor del Sur volarán juntos en un mismo cielo, despertando a la Madre Tierra y sanando a la humanidad.\end{extraer}}
 		\end{tcolorbox}
 	\end{minipage}%
 	\hfill
 	\begin{minipage}[t]{0.25\textwidth}
 		\begin{tcolorbox}[contentStyle, width=\textwidth, equal height group=trescolumnas]
 			\centering
-			{\large\color{deepblue}\bfseries\begin{extraer}{universe_mat_title}Hemisferio Izquierdo \cerebro  \end{extraer}}\\[0.04cm]
+			{\large\color{deepblue}\bfseries\begin{extraer}{universe_mat_title}Prisión de Yaldabaoth \cerebro\end{extraer}}\\[0.04cm]
 			{\footnotesize\color{golddark}\bfseries\begin{extraer}{universe_mat_sub}plano ilusorio \cruzinvertida\end{extraer}}\\[0.08cm]
-			\RaggedRight\fontsize{7.3pt}{8.5pt}\selectfont\color{textgray}
-			\begin{extraer}{universe_mat_text}
-		El cuerpo humano está compuesto de carbono-12 ($6p^+$, $6e^-$, $6n^0$). En el hemisferio izquierdo radica el plano ilusorio de baja frecuencia $\vert 666\rangle$, donde se despliega la Prisión de Yaldabaoth y una conciencia dormida bajo el lema: \enquote{La guerra es la paz, la libertad es la esclavitud y la ignorancia es la fuerza} (\textit{1984}).
-					\end{extraer}	
-			\includegraphics[width=\textwidth,height=2.25cm,keepaspectratio]{../images/demiurgo666.png}\\[0.05cm]
-
+			\RaggedRight\fontsize{7.3pt}{8.7pt}\selectfont\color{textgray}
+			\begin{extraer}{universe_mat_text}El cuerpo material está compuesto de carbono-12 ($6p^+$, $6e^-$, $6n^0$). En el hemisferio izquierdo —nuestro \textit{psyché}— radica el plano ilusorio de baja frecuencia simbólica $\vert 666\rangle$, la Prisión de Yaldabaoth de una conciencia dormida: un lugar donde \enquote{La guerra es la paz, la libertad es la esclavitud y la ignorancia es la fuerza} (\textit{1984}).\end{extraer}\\[0.08cm]
+			\centering
+			\includegraphics[width=\textwidth,height=2.25cm,keepaspectratio]{../images/demiurgo666.png}
 		\end{tcolorbox}
 	\end{minipage}
-\begin{comment}
-\begin{tcolorbox}[finalQuoteStyle, width=\textwidth]
-	{\fontsize{8.5pt}{10.0pt}\selectfont\color{textgray}\itshape
-		\begin{extraer}{final_quote}
-			Cuando el Águila del Norte y el Cóndor del Sur vuelen juntos en el mismo cielo, la Madre Tierra despertará y la humanidad entera sanará.
-		\end{extraer}
-	}
-\end{tcolorbox}
-\end{comment}
 
-	
+	\vspace{0.08cm}
+
+	% =========================================================
+	% 4. CITA FINAL PÁGINA 1
+	% =========================================================
+	\noindent
+	\begin{tcolorbox}[finalQuoteStyle, width=\textwidth]
+		{\fontsize{8.3pt}{9.8pt}\selectfont\color{textgray}\itshape
+			\begin{extraer}{final_quote}El doble sentir te libera del doble pensar \quad $\cdot$ \quad \upshape\bfseries\color{deepblue}www.condoryaguila.org\end{extraer}
+		}
+	\end{tcolorbox}
+
 \begin{comment}
   \begin{tcolorbox}[introStyle, width=\textwidth]
   	\centering
-  	{\fontsize{8.0pt}{9.2pt}\selectfont\bfseries\color{deepblue}\begin{extraer}{white_horse_title}EL BLANCO ROMPE LA ILUSION  \end{extraer}}\\[0.05cm]
+  	{\fontsize{8.0pt}{9.2pt}\selectfont\bfseries\color{deepblue}\begin{extraer}{white_horse_title}EL BLANCO ROMPE LA ILUSIÓN\end{extraer}}\\[0.05cm]
   	\justifying\fontsize{7.0pt}{8.1pt}\selectfont\color{textgray}\itshape
   	\begin{extraer}{white_horse_body}
-  		Existe un vínculo profundo entre José de San Martín, Jesús de Nazaret y el orden del universo. San Martín —uno de los grandes libertadores del Nuevo Mundo— no combatió solo un poder político: su verdadera batalla fue contra la tiranía y la esclavitud, manifestaciones visibles del ego y de la ignorancia; lo mismo que enfrentó Jesús de Nazaret. Por ley de causa y efecto, si no te liberás hoy de tus propias cadenas mentales, tu destino será seguir sometido. En la Argentina, a los niños se les hace una pregunta que vos también podés hacerte a vos mismo para romper la ilusión: \enquote{¿de qué color era el caballo blanco de San Martín?} Respondela con el \corazonrojo, no con él \cerebro
-  		
-  		
+  		Existe un vínculo profundo entre José de San Martín, Jesús de Nazaret y el orden del universo. San Martín —uno de los grandes libertadores del Nuevo Mundo— no combatió solo un poder político: su verdadera batalla fue contra la tiranía y la esclavitud, manifestaciones visibles del ego y de la ignorancia; lo mismo que enfrentó Jesús de Nazaret. Por ley de causa y efecto, si no te liberás hoy de tus propias cadenas mentales, tu destino será seguir sometido. En la Argentina, a los niños se les hace una pregunta que vos también podés hacerte a vos mismo para romper la ilusión: \enquote{¿de qué color era el caballo blanco de San Martín?} Respondela con el \corazonrojo, no con el \cerebro.
   	\end{extraer}
   \end{tcolorbox}
 \end{comment}
   
+	% =========================================================
+	% PÁGINA 2: ESTRUCTURA Y TEMARIO DEL DOCUMENTAL (CAPÍTULOS)
+	% =========================================================
+	\newpage
+	\marcoPagina
   
-  % =========================================================
-  % 4. BLOQUE CABALLO BLANCO Y LEY DE CAUSA Y EFECTO
-  % =========================================================
-  \noindent
-  
-  
-  
-  
-  \vspace{0.06cm}
-  
-  % =========================================================
-  % 5. CITA FINAL PÁGINA 1
-  % =========================================================
-  
-  
-  % =========================================================
-  % PÁGINA 2: ESTRUCTURA Y TEMARIO DEL DOCUMENTAL (CAPÍTULOS)
-  % =========================================================
-  \newpage
-  \marcoPagina
-  
-  % 1. CABECERA DE LA PÁGINA 2
-
-  \noindent
-  \begin{tcolorbox}[titleBoxStyle, width=\textwidth]
-  	\centering
-  	{\Large\color{deepblue}\bfseries\begin{extraer}{p2_title}Video Documental\end{extraer}}\\[0.03cm]
-  	\tikz[baseline=-0.5ex]{\draw[golddark, line width=0.7pt] (-2.5,0) -- (2.5,0); \fill[golddark] (0,0) circle (1.5pt);}\\[0.03cm]
-  	{\small\bfseries\color{golddark}\begin{extraer}{p2_sub}Cóndor \& Águila: Un viaje a traves de la gnosis y a física\end{extraer}}\\[0.06cm]
-  	{\small\textbf{Disponible en: } \url{https://www.condoryaguila.org}}\\[0.06cm]
-  	\tikz{\draw[golddark!60, line width=0.45pt] (0,0) -- (\linewidth,0);}\\[0.04cm]
-  	{\footnotesize\bfseries\color{deepblue}\begin{extraer}{p2_temario}Estructura y Guía de Capítulos (00:00 -- 16:30)\end{extraer}}
-  \end{tcolorbox}
+	% 1. CABECERA DE LA PÁGINA 2
+	\noindent
+	\begin{tcolorbox}[titleBoxStyle, width=\textwidth]
+		\centering
+		{\Large\color{deepblue}\bfseries\begin{extraer}{p2_title}Video Documental\end{extraer}}\\[0.03cm]
+		\tikz[baseline=-0.5ex]{\draw[golddark, line width=0.7pt] (-2.5,0) -- (2.5,0); \fill[golddark] (0,0) circle (1.5pt);}\\[0.03cm]
+		{\small\bfseries\color{golddark}\begin{extraer}{p2_sub}Cóndor \& Águila: Un viaje a través de la gnosis y la física\end{extraer}}\\[0.06cm]
+		{\small\textbf{Disponible en: } \url{https://www.condoryaguila.org}}\\[0.06cm]
+		\tikz{\draw[golddark!60, line width=0.45pt] (0,0) -- (\linewidth,0);}\\[0.04cm]
+		{\footnotesize\bfseries\color{deepblue}\begin{extraer}{p2_temario}Estructura y Guía de Capítulos (00:00 -- 16:30)\end{extraer}}
+	\end{tcolorbox}
 
 	\vspace{0.08cm}
 	
@@ -372,79 +332,61 @@ Duermes en una prisión de puertas abiertas: la mente de Yaldabaoth te encierra 
 	\noindent
 	\begin{minipage}[t]{0.492\textwidth}
 		\begin{tcolorbox}[contentStyle, width=\textwidth, equal height group=pagina2]
-			\fontsize{7.2pt}{8.5pt}\selectfont\color{textgray}
+			\fontsize{7.3pt}{8.7pt}\selectfont\color{textgray}
 			
 			{\small\color{deepblue}\bfseries\begin{extraer}{cap1_title}Capítulo 1: La Profecía del Cóndor y del Águila {\footnotesize\color{golddark}(00:10 -- 01:07)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap1_desc}
-				Premisa y marco de integración: la reconciliación entre la sabiduría intuitiva del Sur (el corazón, los saberes ancestrales y el espíritu) y el desarrollo tecnológico del Norte (la razón, la ciencia y la mente). El llamado al equilibrio para dar inicio al despertar evolutivo y trascender el estado de dualidad.
-			\end{extraer}
+			\begin{extraer}{cap1_desc}Premisa y marco de integración: la reconciliación entre la sabiduría intuitiva del Sur (el corazón, los saberes ancestrales y el espíritu) y el desarrollo tecnológico del Norte (la razón, la ciencia y la mente). El llamado al equilibrio para dar inicio al despertar evolutivo y trascender el estado de dualidad.\end{extraer}
 			
-			\vspace{0.14cm}
+			\vspace{0.15cm}
 			
 			{\small\color{deepblue}\bfseries\begin{extraer}{cap2_title}Capítulo 2: Gravedad Cuántica e Ilusión Temporal {\footnotesize\color{golddark}(01:13 -- 02:42)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap2_desc}
-				El choque fundamental de la física teórica: Relatividad General frente a Mecánica Cuántica. Por qué las leyes de Newton y Maxwell no distinguen entre pasado y futuro, la ruptura de la simultaneidad de Einstein y la disolución del tiempo lineal como una reconstrucción neural de la memoria.
-			\end{extraer}
+			\begin{extraer}{cap2_desc}El choque fundamental de la física teórica: Relatividad General frente a Mecánica Cuántica. Por qué las leyes de Newton y Maxwell no distinguen entre pasado y futuro, la ruptura de la simultaneidad de Einstein y la disolución del tiempo lineal como una reconstrucción neural de la memoria.\end{extraer}
 			
-			\vspace{0.14cm}
+			\vspace{0.15cm}
 			
 			{\small\color{deepblue}\bfseries\begin{extraer}{cap3_title}Capítulo 3: Conciencia y Espacio-Tiempo {\footnotesize\color{golddark}(02:47 -- 05:19)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap3_desc}
-				El ensamble conceptual Faggin--Segarra: el cuerpo como vehículo operado por un campo cuántico consciente fuera del espacio-tiempo, donde residen los \textit{qualia}. La conciencia no surge del cerebro sino que lo antecede, convergiendo con la Conciencia Primera y el Diseñador Inteligente libre de tiempo y espacio.
-			\end{extraer}
+			\begin{extraer}{cap3_desc}El ensamble conceptual Faggin--Segarra: el cuerpo como vehículo operado por un campo cuántico consciente fuera del espacio-tiempo, donde residen los \textit{qualia}. La conciencia no surge del cerebro, sino que lo antecede, convergiendo con la Conciencia Primera y el Diseñador Inteligente libre de tiempo y espacio.\end{extraer}
 			
-			\vspace{0.14cm}
+			\vspace{0.15cm}
 			
 			{\small\color{deepblue}\bfseries\begin{extraer}{cap4_title}Capítulo 4: Gnosis e Ilusión Material {\footnotesize\color{golddark}(05:27 -- 08:39)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap4_desc}
-				El hallazgo de Nag Hammadi (1945) y los códices coptos: el cosmos material concebido no como hogar, sino como encierro del alma. La enseñanza del Evangelio de Tomás (\textit{Logion} 3): Jesús no vino a fundar una religión de dogmas, sino a liberar a la chispa interior de la prisión del Demiurgo mediante el recuerdo (\textit{gnosis}).
-			\end{extraer}
+			\begin{extraer}{cap4_desc}El hallazgo de Nag Hammadi (1945) y los códices coptos: el cosmos material concebido no como hogar, sino como encierro del alma. La enseñanza del Evangelio de Tomás (\textit{Logion} 3): Jesús no vino a fundar una religión de dogmas, sino a liberar la chispa interior de la prisión de Yaldabaoth mediante el recuerdo (\textit{gnosis}).\end{extraer}
 		\end{tcolorbox}
 	\end{minipage}%
 	\hfill
 	\begin{minipage}[t]{0.492\textwidth}
 		\begin{tcolorbox}[contentStyle, width=\textwidth, equal height group=pagina2]
-			\fontsize{7.2pt}{8.5pt}\selectfont\color{textgray}
+			\fontsize{7.3pt}{8.7pt}\selectfont\color{textgray}
 			
-			{\small\color{deepblue}\bfseries\begin{extraer}{cap5_title}Capítulo 5: El Reino de Luz y la Prisión del Demiurgo {\footnotesize\color{golddark}(08:43 -- 10:16)}\end{extraer}}\\[0.04cm]
+			{\small\color{deepblue}\bfseries\begin{extraer}{cap5_title}Capítulo 5: El Reino de Luz y la Prisión de Yaldabaoth {\footnotesize\color{golddark}(08:43 -- 10:16)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap5_desc}
-				El Demiurgo Yaldabaoth —también conocido como el gran arquitecto de la materia— es el creador del mundo sensible, un dios egocéntrico e ignorante de la verdadera divinidad. Por otro lado, Sophia yace cautiva en la densidad de la materia, aguardando la chispa del despertar.
-			\end{extraer}
+			\begin{extraer}{cap5_desc}El Demiurgo Yaldabaoth —también conocido como el gran arquitecto de la materia— es el creador del mundo sensible, un dios egocéntrico e ignorante de la verdadera divinidad. Por otro lado, Sophia yace cautiva en la densidad de la materia, aguardando la chispa del despertar.\end{extraer}
 			
-			\vspace{0.12cm}
+			\vspace{0.14cm}
 			
-			{\small\color{deepblue}\bfseries\begin{extraer}{cap6_title}Capítulo 6: El Dajjal y los Hemisferios Universales {\footnotesize\color{golddark}(10:23 -- 14:38)}\end{extraer}}\\[0.04cm]
+			{\small\color{deepblue}\bfseries\begin{extraer}{cap6_title}Capítulo 6: El Dajjal y los planos real e ilusorio {\footnotesize\color{golddark}(10:23 -- 14:38)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap6_desc}
-				La escatología comparada y la distorsión perceptiva: la figura del Dajjal y el truco visual del paraíso invertido (el río y el fuego). El mecanismo del \textit{doblepensar} orwelliano (\textit{1984}) como prisión cognitiva del ego, frente al mensaje revolucionario de Jesús que desmantela el sistema de esclavitud imperial.
-			\end{extraer}
+			\begin{extraer}{cap6_desc}El doble sentir te libera del doble pensar: la dualidad que exhibe el Dajjal —su río representa el plano real y su fuego refleja el plano ilusorio—.\end{extraer}
 			
-			\vspace{0.12cm}
+			\vspace{0.14cm}
 			
 			{\small\color{deepblue}\bfseries\begin{extraer}{cap7_title}Capítulo 7: Reflexiones sobre Nuestro Lugar en el Cosmos {\footnotesize\color{golddark}(14:40 -- 16:30)}\end{extraer}}\\[0.04cm]
 			\justifying
-			\begin{extraer}{cap7_desc}
-				Al final, la gran paradoja se reduce a esto: en la inmensidad del cosmos —con sus más de dos billones de galaxias— resuena con más fuerza la frase de Jesús: «El Padre y yo uno somos». ¿Habrá tenido esto un mensaje oculto sobre el vínculo profundo entre la humanidad y el cosmos?
-			\end{extraer}
+			\begin{extraer}{cap7_desc}Al final, la gran paradoja se reduce a esto: en la inmensidad del cosmos —con sus cientos de miles de millones de galaxias— resuena con más fuerza la frase de Jesús: «El Padre y yo uno somos». ¿Habrá tenido esto un mensaje oculto sobre el vínculo profundo entre la humanidad y el cosmos?\end{extraer}
 			
-			\vspace{0.10cm}
+			\vspace{0.14cm}
 			
 			\begin{tcolorbox}[saganStyle, width=\textwidth]
-				\justifying{\fontsize{6.7pt}{7.8pt}\selectfont\color{textgray}\itshape
+				\justifying{\fontsize{6.8pt}{8.0pt}\selectfont\color{textgray}\itshape
 					\begin{extraer}{sagan_quote}\enquote{La idea de que Dios es un hombre blanco, más grande de lo normal, con una barba flameante, sentado en el cielo y contando la caída de cada gorrión, es ridícula. Pero si por Dios uno entiende el conjunto de leyes físicas que gobiernan el universo, entonces claramente existe tal Dios. Sin embargo, este Dios es emocionalmente insatisfactorio... no tiene mucho sentido rezarle a la ley de la gravedad.}\end{extraer}
 					\hfill{\small\upshape\color{golddark}\bfseries — Carl Sagan}
 				}
 			\end{tcolorbox}
 		\end{tcolorbox}
 	\end{minipage}
-
-	\noindent
-\vspace{0.1cm}
-
 
 \end{document}
