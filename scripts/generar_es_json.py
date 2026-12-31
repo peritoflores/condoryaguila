@@ -27,7 +27,7 @@ def traducir_comandos_a_emojis(datos):
         r"\corazonrojo": "❤️",
         r"\cerebro": "🧠",
         r"\cruz": "✝️",
-        r"\cruzinvertida": "┻",
+        r"\cruzinvertida": "<span class=\"cruz-invertida\">✝️</span>",
         r"\langle": "⟨",
         r"\rangle": "⟩",
         r"\vert": "|",
